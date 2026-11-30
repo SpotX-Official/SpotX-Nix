@@ -42,11 +42,11 @@
     "spotx-bash": {
       "flake": false,
       "locked": {
-        "lastModified": 1795982586,
-        "narHash": "sha256-Xanewm2/W6HUBZx/5DJHPWm4OhPU9FX9t2jA85WYV4E=",
+        "lastModified": 1796005539,
+        "narHash": "sha256-daTjdge4uIu7Ez68f7exg4S+3NzeqMP+7+j73c8Bvv4=",
         "owner": "SpotX-Official",
         "repo": "SpotX-Bash",
-        "rev": "eceef86f88823c263d43382651bf5f1e6bd26cdf",
+        "rev": "13f386d0833ff5ec236dc81761c16ea8d4796568",
         "type": "github"
       },
       "original": {
