@@ -2,6 +2,7 @@
   lib,
   bash,
   coreutils,
+  file,
   findutils,
   gnugrep,
   gnused,
@@ -42,6 +43,9 @@ let
     spotify.version
   ];
 in
+assert lib.assertMsg (
+  builtins.isList spotxArgs && builtins.all builtins.isString spotxArgs
+) "spotify-spotx: spotxArgs must be a list of strings.";
 spotify.overrideAttrs (old: {
   pname = "spotify-spotx";
 
@@ -62,6 +66,7 @@ spotify.overrideAttrs (old: {
     ]
     ++ lib.optionals isDarwin [
       DarwinTools
+      file
       rcodesign
       system_cmds
     ];
@@ -82,11 +87,16 @@ spotify.overrideAttrs (old: {
     + lib.optionalString isDarwin ''
       chmod -R u+w "$out/Applications/Spotify.app"
 
+      # Use build tools in the sandbox and match the Nix file utility's Mach-O format.
       substituteInPlace "$NIX_BUILD_TOP/spotx.sh" \
+        --replace-fail /usr/bin/file ${lib.getExe file} \
+        --replace-fail /usr/bin/tr ${lib.getExe' coreutils "tr"} \
+        --replace-fail '"mach-o 64-bit executable arm64"' '"mach-o 64-bit arm64 executable"*' \
+        --replace-fail '"mach-o 64-bit executable x86_64"' '"mach-o 64-bit x86_64 executable"*' \
         --replace-fail /usr/bin/xattr true
     ''
     + ''
-      ${lib.getExe bash} "$NIX_BUILD_TOP/spotx.sh" -P "${clientPath}" \
+      ${lib.getExe bash} "$NIX_BUILD_TOP/spotx.sh" --noninteractive -P "${clientPath}" \
         ${lib.escapeShellArgs (platformArgs ++ spotxArgs)}
 
       rm -f "${clientBinary}.bak"
