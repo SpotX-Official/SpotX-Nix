@@ -55,6 +55,7 @@ jobs:
         run: ./scripts/check-darwin-app.sh
 
       - name: Archive Darwin application
+        if: github.event_name != 'pull_request'
         run: |
           ditto -c -k --sequesterRsrc --keepParent \
             result/Applications/Spotify.app \
@@ -63,6 +64,7 @@ jobs:
             > spotify-spotx-aarch64-darwin.zip.sha256
 
       - name: Upload Darwin application
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: spotify-spotx-aarch64-darwin
